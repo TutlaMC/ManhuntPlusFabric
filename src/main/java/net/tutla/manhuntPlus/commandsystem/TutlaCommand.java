@@ -1,7 +1,7 @@
 package net.tutla.manhuntPlus.commandsystem;
 
+import net.minecraft.world.entity.player.Player;
 import net.tutla.manhuntPlus.util.TextUtil;
-import org.bukkit.entity.Player;
 
 public abstract class TutlaCommand {
 
@@ -30,7 +30,7 @@ public abstract class TutlaCommand {
     public abstract boolean run(CommandContext params);
 
     public void help(Player player){
-        player.sendMessage(TextUtil.parse("<red>Incorrect Usage</red>, Correct Usage is: ").append(TextUtil.parse(help)));
+        player.sendSystemMessage(TextUtil.parse("<red>Incorrect Usage</red>, Correct Usage is: "+ (TextUtil.parse(help))));
     }
     public String getHelpString(){
         return help;

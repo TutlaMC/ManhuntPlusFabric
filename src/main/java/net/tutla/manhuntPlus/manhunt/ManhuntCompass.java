@@ -1,5 +1,9 @@
 package net.tutla.manhuntPlus.manhunt;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.tutla.manhuntPlus.ManhuntPlus;
 import net.tutla.manhuntPlus.util.TextUtil;
 import net.tutla.manhuntPlus.util.TutlaUtil;
@@ -12,6 +16,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.CompassMeta;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -21,12 +26,12 @@ public class ManhuntCompass {
     private static Map<UUID, PortalInfo> playerPortalInfo = new HashMap<>();
 
     public static void giveCompass(Player target, Player player) {
-        if (!ManhuntContext.getPlayingSpeedrunners().contains(target.getUniqueId())) {
+        if (!ManhuntContext.getPlayingSpeedrunners().contains(target.getUUID())) {
             player.sendMessage("<red>Player is not a playing speedrunner!</red> Start the manhunt with /manhunt start to use it!");
             return;
         }
 
-        ItemStack compass = new ItemStack(Material.COMPASS);
+        ItemStack compass = new ItemStack(Items.COMPASS);
         CompassMeta meta = (CompassMeta) compass.getItemMeta();
         if (meta == null) return;
 
@@ -41,9 +46,9 @@ public class ManhuntCompass {
         }
 
         compass.setItemMeta(meta);
-        trackedCompasses.put(compassId, target.getUniqueId());
-        player.getInventory().addItem(compass);
-        player.sendMessage("§bTracking compass given for speedrunner " + target.getName());
+        trackedCompasses.put(compassId, target.getUUID());
+        player.getInventory().add(compass);
+        player.sendSystemMessage(Component.literal("§bTracking compass given for speedrunner " + target.getName()));
     }
 
     public static void calibrateAllCompasses() {
@@ -85,7 +90,7 @@ public class ManhuntCompass {
                 case THE_END -> "the End";
                 default -> "the Overworld";
             };
-            hunter.sendActionBar(TextUtil.parse(
+            hunter.sendOverlayMessage(TextUtil.parse(
                     "<gray>" + target.getName() + " is in <white>" + targetDim + "</white> – pointing to portal</gray>"
             ));
         }

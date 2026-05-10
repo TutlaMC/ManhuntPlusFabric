@@ -1,7 +1,16 @@
 package net.tutla.manhuntPlus.lootpool;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.tutla.manhuntPlus.util.EnchantUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +19,7 @@ import java.util.Random;
 public class LootPool {
     private final List<LootEntry> entries = new ArrayList<>();
     private final Random random = new Random();
-    private static final Random staticRandom = new Random();
+
 
     public void addLoot(ItemStack item, double weight) {
         entries.add(new LootEntry(item, weight));
@@ -26,7 +35,7 @@ public class LootPool {
         for (LootEntry entry : entries) {
             count += entry.weight;
             if (r <= count) {
-                return entry.item.clone(); // clone to avoid modifying originals
+                return entry.item.copy(); // clone to avoid modifying originals
             }
         }
         return null;
@@ -60,10 +69,10 @@ public class LootPool {
         LootPool pool = new LootPool();
 
         pool.addLoot(new ItemStack(Items.TOTEM_OF_UNDYING), 0.1);
-        pool.addLoot(enchant(new ItemStack(Items.DIAMOND_SWORD)), 0.3);
-        pool.addLoot(enchant(new ItemStack(Items.DIAMOND_CHESTPLATE)), 0.3);
-        pool.addLoot(enchant(new ItemStack(Items.NETHERITE_AXE)), 0.2);
-        pool.addLoot(enchant(new ItemStack(Items.NETHERITE_HELMET)), 0.2);
+        pool.addLoot(EnchantUtil.enchant(new ItemStack(Items.DIAMOND_SWORD)), 0.3);
+        pool.addLoot(EnchantUtil.enchant(new ItemStack(Items.DIAMOND_CHESTPLATE)), 0.3);
+        pool.addLoot(EnchantUtil.enchant(new ItemStack(Items.NETHERITE_AXE)), 0.2);
+        pool.addLoot(EnchantUtil.enchant(new ItemStack(Items.NETHERITE_HELMET)), 0.2);
         pool.addLoot(new ItemStack(Items.GOLDEN_APPLE, 4), 0.4);
         pool.addLoot(new ItemStack(Items.ENCHANTED_GOLDEN_APPLE), 0.1);
         pool.addLoot(new ItemStack(Items.NETHERITE_INGOT, 2), 0.3);
@@ -75,7 +84,7 @@ public class LootPool {
         pool.addLoot(new ItemStack(Items.ENDER_PEARL, 8), 0.3);
         pool.addLoot(new ItemStack(Items.OBSIDIAN, 16), 0.4);
         pool.addLoot(new ItemStack(Items.TRIDENT), 0.1);
-        pool.addLoot(enchant(new ItemStack(Items.SHIELD)), 0.25);
+        pool.addLoot(EnchantUtil.enchant(new ItemStack(Items.SHIELD)), 0.25);
         pool.addLoot(new ItemStack(Items.FIREWORK_ROCKET, 32), 0.3);
         pool.addLoot(new ItemStack(Items.GOLDEN_CARROT, 16), 0.5);
         pool.addLoot(new ItemStack(Items.ELYTRA), 0.05);
@@ -83,23 +92,6 @@ public class LootPool {
         return pool;
     }
 
-    public static ItemStack enchant(ItemStack item) {
-        ItemMeta meta = item.getItemMeta();
-        if (meta != null) {
-            meta.addEnchant(Enchantment.PROTECTION, staticRandom.nextInt(4) + 1, true);
-            meta.addEnchant(Enchantment.UNBREAKING, staticRandom.nextInt(3) + 1, true);
-            if (staticRandom.nextBoolean()) {
-                meta.addEnchant(Enchantment.MENDING, 1, true);
-            }
-            if (item.getType().toString().contains("SWORD") || item.getType().toString().contains("AXE")) {
-                meta.addEnchant(Enchantment.SHARPNESS, staticRandom.nextInt(6) + 1, true);
-            }
-            if (item.getType() == Items.SHIELD) {
-                meta.addEnchant(Enchantment.UNBREAKING, 3, true);
-            }
-            item.setItemMeta(meta);
-        }
-        return item;
-    }
+
 
 }
