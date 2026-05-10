@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "manhuntplus",
+  "version": "${version}",
+  "name": "ManhuntPlus",
+  "description": "utility",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/manhuntplus/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "net.tutla.manhuntplus.client.ManhuntplusDataGenerator"
+    ],
+    "main": [
+      "net.tutla.manhuntplus.Manhuntplus"
+    ]
+  },
+  "mixins": [
+    "manhuntplus.mixins.json",
+    {
+      "config": "manhuntplus.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
