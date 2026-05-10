@@ -26,10 +26,10 @@ public class CommandTwistDescription extends TutlaCommand  {
             if (TwistRegister.twistExists(ctx.args[1])){
                 TwistRegister.getTwist(ctx.args[1]).description =  String.join(" ", Arrays.copyOfRange(ctx.args, 2, ctx.args.length));
             } else {
-                ctx.player.sendMessage(TextUtil.parse("<red>Twist doesn't exist!"));
+                ctx.player.sendSystemMessage(TextUtil.parse("<red>Twist doesn't exist!"));
                 return false;
             }
-            ctx.player.sendMessage(TextUtil.parse("<green>Twist:</green> Twist updated!"));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>Twist:</green> Twist updated!"));
             return true;
         }
         return false;

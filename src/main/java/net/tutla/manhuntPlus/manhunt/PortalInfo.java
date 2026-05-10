@@ -1,10 +1,14 @@
 package net.tutla.manhuntPlus.manhunt;
 
-import org.bukkit.Location;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.Level;
 
 public class PortalInfo {
-    public Location netherToOverworldPortal;
-    public Location overworldToNetherPortal;
-    public Location overworldToEndPortal;
-    public Location endToOverworldPortal; // useless but i wanna bug proof
+    public TrackingPos netherToOverworldPortal;
+    public TrackingPos overworldToNetherPortal;
+    public TrackingPos overworldToEndPortal;
+    public TrackingPos endToOverworldPortal;
+
+    public record TrackingPos(ResourceKey<Level> dimension, BlockPos pos) {}
 }

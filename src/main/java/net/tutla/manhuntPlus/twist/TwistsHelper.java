@@ -1,11 +1,18 @@
 package net.tutla.manhuntPlus.twist;
 
-import org.bukkit.*;
-import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
-import org.bukkit.util.Vector;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.tutla.manhuntPlus.util.TextUtil;
+import org.w3c.dom.Text;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -18,41 +25,45 @@ public class TwistsHelper {
     public void tortureHunter(Player hunter) {
         int choice = random.nextInt(8);
         switch (choice) {
-            case 0 -> hunter.addPotionEffect(new PotionEffect(PotionEffectType.MINING_FATIGUE, 2 * 60 * 20, 4)); // Mining fatigue V
-            case 1 -> hunter.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 2 * 60 * 20, 4));     // Blindness V
-            case 2 -> hunter.addPotionEffect(new PotionEffect(PotionEffectType.LEVITATION, 60 * 20, 0));       // Levitation 1 min
-            case 3 -> hunter.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS, 4 * 60 * 20, 7));     // Weakness VIII
+            case 0 -> hunter.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 2 * 60 * 20, 4)); // Mining fatigue V
+            case 1 -> hunter.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 2 * 60 * 20, 4));     // Blindness V
+            case 2 -> hunter.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 60 * 20, 0));       // Levitation 1 min
+            case 3 -> hunter.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 4 * 60 * 20, 7));     // Weakness VIII
             case 4 -> createSinkhole(hunter);
             case 5 -> launchToSky(hunter);
             case 6 -> clearHalfInventory(hunter);
             case 7 -> hunter.setHealth(10);
         }
-        hunter.getWorld().playSound(hunter.getLocation(), Sound.ENTITY_ELDER_GUARDIAN_CURSE, 1.0f, 1.0f);
+        hunter.level().playSound(null, hunter.blockPosition(),
+                net.minecraft.sounds.SoundEvents.ELDER_GUARDIAN_CURSE,
+                net.minecraft.sounds.SoundSource.HOSTILE,
+                1.0f, 1.0f);
     }
 
     private void createSinkhole(Player player) {
-        Location loc = player.getLocation();
-        World world = loc.getWorld();
-        if (world == null) return;
-        for (int y = loc.getBlockY(); y > loc.getBlockY() - world.getMinHeight() && y >= world.getMinHeight(); y--) {
+        Level world = player.level();
+        BlockPos origin = player.blockPosition();
+        int minY = world.getMinY();
+
+        for (int y = origin.getY(); y >= minY; y--) {
             for (int x = -1; x <= 1; x++) {
                 for (int z = -1; z <= 1; z++) {
-                    Location blockLoc = loc.clone().add(x, y - loc.getBlockY(), z);
-                    world.getBlockAt(blockLoc).setType(Material.AIR);
+                    world.setBlock(new BlockPos(origin.getX() + x, y, origin.getZ() + z),
+                            net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
                 }
             }
         }
     }
 
     private void launchToSky(Player player) {
-        player.setVelocity(new Vector(0, 10, 0)); //
+        player.setDeltaMovement(0, 10, 0);
+        player.hurtMarked = true; // forces velocity update to client
     }
 
     private void clearHalfInventory(Player player) {
-        ItemStack[] contents = player.getInventory().getContents();
         List<Integer> nonEmptySlots = new ArrayList<>();
-        for (int i = 0; i < contents.length; i++) {
-            if (contents[i] != null && contents[i].getType() != Material.AIR) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (!player.getInventory().getItem(i).isEmpty()) {
                 nonEmptySlots.add(i);
             }
         }
@@ -60,18 +71,17 @@ public class TwistsHelper {
         Collections.shuffle(nonEmptySlots);
         int itemsToRemove = nonEmptySlots.size() / 2;
         for (int i = 0; i < itemsToRemove; i++) {
-            int slot = nonEmptySlots.get(i);
-            player.getInventory().setItem(slot, null);
+            player.getInventory().setItem(nonEmptySlots.get(i), ItemStack.EMPTY);
         }
 
-        player.sendMessage("§cHalf of your inventory has been cleared!");
+        player.sendSystemMessage(TextUtil.parse("<red>Half of your inventory has been cleared!"));
     }
 
     public enum CardinalDirection {
         NORTH, SOUTH, EAST, WEST
     }
 
-    public static CardinalDirection getCardinalDirection(Player player) {
+    /*public static CardinalDirection getCardinalDirection(Player player) {
         float yaw = player.getLocation().getYaw();
         yaw = (yaw % 360 + 360) % 360;
 
@@ -79,5 +89,5 @@ public class TwistsHelper {
         if (yaw >= 135 && yaw < 225) return CardinalDirection.SOUTH;
         if (yaw >= 225 && yaw < 315) return CardinalDirection.WEST;
         return CardinalDirection.NORTH;
-    }
+    }*/
 }

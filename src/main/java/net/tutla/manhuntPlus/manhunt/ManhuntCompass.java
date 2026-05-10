@@ -5,6 +5,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.tutla.manhuntPlus.ManhuntPlus;
+import net.tutla.manhuntPlus.util.ServerUtil;
 import net.tutla.manhuntPlus.util.TextUtil;
 import net.tutla.manhuntPlus.util.TutlaUtil;
 import org.bukkit.Bukkit;
@@ -27,7 +28,7 @@ public class ManhuntCompass {
 
     public static void giveCompass(Player target, Player player) {
         if (!ManhuntContext.getPlayingSpeedrunners().contains(target.getUUID())) {
-            player.sendMessage("<red>Player is not a playing speedrunner!</red> Start the manhunt with /manhunt start to use it!");
+            player.sendSystemMessage(TextUtil.parse("<red>Player is not a playing speedrunner!</red> Start the manhunt with /manhunt start to use it!"));
             return;
         }
 
@@ -54,11 +55,11 @@ public class ManhuntCompass {
     public static void calibrateAllCompasses() {
         for (Map.Entry<UUID, UUID> entry : trackedCompasses.entrySet()) {
             UUID compassId = entry.getKey();
-            Player target = Bukkit.getPlayer(entry.getValue()); // always fresh
+            Player target = ServerUtil.getPlayer(entry.getValue()); // always fresh
 
             if (target == null || !target.isOnline()) continue;
 
-            for (Player hunter : Bukkit.getOnlinePlayers()) {
+            for (Player hunter : ServerUtil.getOnlinePlayers()) {
                 for (ItemStack item : hunter.getInventory().getContents()) {
                     updateCompass(item, compassId, hunter, target);
                 }
@@ -99,7 +100,7 @@ public class ManhuntCompass {
     // right click handler can now do:
     public static Player getTarget(UUID compassId) {
         UUID targetId = trackedCompasses.get(compassId);
-        return targetId != null ? Bukkit.getPlayer(targetId) : null;
+        return targetId != null ? ServerUtil.getPlayer(targetId) : null;
     }
 
     public static void removeTracking(Player target) {
@@ -110,7 +111,7 @@ public class ManhuntCompass {
         trackedCompasses.clear();
     }
 
-    public static Location getTrackingLocation(Player hunter, Player target) {
+    public static PortalInfo.TrackingPos getTrackingLocation(Player hunter, Player target) {
         World.Environment hunterWorld = hunter.getWorld().getEnvironment();
         World.Environment targetWorld = target.getWorld().getEnvironment();
 

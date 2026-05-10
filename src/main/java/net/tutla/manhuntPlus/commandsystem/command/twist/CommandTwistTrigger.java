@@ -27,14 +27,14 @@ public class CommandTwistTrigger extends TutlaCommand  {
                 try {
                     TwistRegister.getTwist(ctx.args[1]).trigger = TwistTrigger.valueOf(ctx.args[2].toUpperCase());
                 } catch (IllegalArgumentException e) {
-                    ctx.player.sendMessage(TextUtil.parse("<red>Trigger doesn't exist!"));
+                    ctx.player.sendSystemMessage(TextUtil.parse("<red>Trigger doesn't exist!"));
                     return false;
                 }
             } else {
-                ctx.player.sendMessage(TextUtil.parse("<red>Twist doesn't exist!"));
+                ctx.player.sendSystemMessage(TextUtil.parse("<red>Twist doesn't exist!"));
                 return false;
             }
-            ctx.player.sendMessage(TextUtil.parse("<green>Twist:</green> Twist updated!"));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>Twist:</green> Twist updated!"));
             return true;
         }
         return false;

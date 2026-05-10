@@ -1,5 +1,11 @@
 package net.tutla.manhuntPlus.commandsystem;
 
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.server.level.ServerPlayer;
 import net.tutla.manhuntPlus.commandsystem.command.*;
 import net.tutla.manhuntPlus.commandsystem.command.manhunt.CommandManhuntHelp;
 import net.tutla.manhuntPlus.lootpool.LootPoolManager;
@@ -7,8 +13,8 @@ import net.tutla.manhuntPlus.manhunt.ManhuntContext;
 import net.tutla.manhuntPlus.twist.TwistAction;
 import net.tutla.manhuntPlus.twist.TwistRegister;
 import net.tutla.manhuntPlus.twist.TwistTrigger;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
+import net.tutla.manhuntPlus.ManhuntPlus;
+import net.tutla.manhuntPlus.util.ServerUtil;
 
 import java.util.*;
 
@@ -30,23 +36,69 @@ public class CommandSystem {
         toPut.addAll(lootpoolCommand.getSubcommands());
         toPut.addAll(commands);
         CommandManhuntHelp.generateHelpString(toPut);
+
+        CommandRegistrationCallback.EVENT.register(this::registerCommands);
     }
 
-    public boolean execute(CommandContext cmdParams){
-        for (TutlaCommand command : commands){
-            if (cmdParams.cmd.getName().equalsIgnoreCase(command.name())){
-                if (!command.run(cmdParams)){
+    private void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher,
+                                  net.minecraft.commands.CommandBuildContext ctx,
+                                  Commands.CommandSelection env) {
+        for (TutlaCommand command : commands) {
+            dispatcher.register(
+                    Commands.literal(command.name())
+                            .then(
+                                    Commands.argument("args", StringArgumentType.greedyString())
+                                            .suggests((context, builder) -> {
+                                                ServerPlayer player = context.getSource().getPlayer();
+                                                if (player == null) return builder.buildFuture();
+
+                                                String[] args = getArgs(context.getArgument("args", String.class));
+                                                CommandContext cmdCtx = new CommandContext(player, command.name(), command.name(), args);
+                                                List<String> suggestions = tabComplete(cmdCtx);
+                                                suggestions.forEach(builder::suggest);
+                                                return builder.buildFuture();
+                                            })
+                                            .executes(context -> {
+                                                ServerPlayer player = context.getSource().getPlayer();
+                                                if (player == null) return 0;
+                                                String[] args = getArgs(context.getArgument("args", String.class));
+                                                CommandContext cmdCtx = new CommandContext(player, command.name(), command.name(), args);
+                                                execute(cmdCtx);
+                                                return 1;
+                                            })
+                            )
+                            .executes(context -> {
+                                // no args
+                                ServerPlayer player = context.getSource().getPlayer();
+                                if (player == null) return 0;
+                                CommandContext cmdCtx = new CommandContext(player, command.name(), command.name(), new String[]{});
+                                execute(cmdCtx);
+                                return 1;
+                            })
+            );
+        }
+    }
+
+    private String[] getArgs(String raw) {
+        if (raw == null || raw.isBlank()) return new String[]{};
+        return raw.split(" ");
+    }
+
+    public boolean execute(CommandContext cmdParams) {
+        for (TutlaCommand command : commands) {
+            if (cmdParams.cmd.equalsIgnoreCase(command.name())) {
+                if (!command.run(cmdParams)) {
                     command.help(cmdParams.player);
-                };
+                }
             }
         }
         return false;
     }
 
-    public List<String> tabComplete(CommandContext ctx){
+    public List<String> tabComplete(CommandContext ctx) {
         if (ctx.args.length > 0) {
             for (TutlaCommand command : commands) {
-                if (command.name().equalsIgnoreCase(ctx.cmd.getName())) {
+                if (command.name().equalsIgnoreCase(ctx.cmd)) {
                     int cidx = 0;
                     CommandTabAutoComplete complete = getAutoComplete(command.autocomplete, ctx, cidx);
                     if (complete != null) {
@@ -60,9 +112,7 @@ public class CommandSystem {
     }
 
     public CommandTabAutoComplete getAutoComplete(CommandTabAutoComplete complete, CommandContext ctx, int cidx) {
-        if (cidx == ctx.args.length - 1) {
-            return complete;
-        }
+        if (cidx == ctx.args.length - 1) return complete;
 
         if (complete.childAutoCompletes != null) {
             for (CommandTabAutoComplete child : complete.childAutoCompletes) {
@@ -80,52 +130,48 @@ public class CommandSystem {
         return null;
     }
 
-    public List<String> generateAutoComplete(CommandTabAutoComplete autocomplete, String arg){
-        if (autocomplete.value == null || autocomplete.value.isBlank()){
-            return Collections.emptyList();
-        }
+    public List<String> generateAutoComplete(CommandTabAutoComplete autocomplete, String arg) {
+        if (autocomplete.value == null || autocomplete.value.isBlank()) return Collections.emptyList();
 
         switch (autocomplete.value) {
             case "<values>" -> {
-                if (autocomplete.values == null) return Collections.emptyList();
                 return autocomplete.values.stream()
                         .filter(s -> s.startsWith(arg.toLowerCase()))
                         .toList();
             }
             case "<enum>" -> {
-                if (autocomplete.enum_ == null) return Collections.emptyList();
                 return Arrays.stream(autocomplete.enum_.getEnumConstants())
                         .map(Enum::name)
                         .filter(name -> name.toLowerCase().startsWith(arg.toLowerCase()))
                         .toList();
             }
             case "<player>" -> {
-                return Bukkit.getOnlinePlayers().stream()
-                        .map(Player::getName)
+                return ServerUtil.getOnlinePlayers().stream()
+                        .map((p)->{return p.getName().toString();})
                         .filter(name -> name.toLowerCase().startsWith(arg.toLowerCase()))
                         .toList();
             }
             case "<speedrunner>" -> {
                 return ManhuntContext.getSpeedrunners().stream()
-                        .map(Bukkit::getPlayer)
+                        .map(ServerUtil::getPlayer)
                         .filter(Objects::nonNull)
-                        .map(Player::getName)
+                        .map((p)->{return p.getName().toString();})
                         .filter(name -> name.toLowerCase().startsWith(arg.toLowerCase()))
                         .toList();
             }
             case "<hunter>" -> {
                 return ManhuntContext.getHunters().stream()
-                        .map(Bukkit::getPlayer)
+                        .map(ServerUtil::getPlayer)
                         .filter(Objects::nonNull)
-                        .map(Player::getName)
+                        .map((p)->{return p.getName().toString();})
                         .filter(name -> name.toLowerCase().startsWith(arg.toLowerCase()))
                         .toList();
             }
             case "<playingspeedrunner>" -> {
                 return ManhuntContext.getPlayingSpeedrunners().stream()
-                        .map(Bukkit::getPlayer)
+                        .map(ServerUtil::getPlayer)
                         .filter(Objects::nonNull)
-                        .map(Player::getName)
+                        .map((p)->{return p.getName().toString();})
                         .filter(name -> name.toLowerCase().startsWith(arg.toLowerCase()))
                         .toList();
             }

@@ -26,13 +26,13 @@ public class CompassCommand extends TutlaCommand {
         if (ctx.args.length >= 1){
             target = ServerUtil.getPlayer(ctx.args[0]);
         } else {
-            target = Bukkit.getPlayer(ManhuntContext.getSpeedrunners().getFirst());
+            target = ServerUtil.getPlayer(ManhuntContext.getSpeedrunners().getFirst());
         }
 
         if (TutlaUtil.isTargetValid(target)){
             ManhuntCompass.giveCompass(target, ctx.player);
         } else {
-            ctx.player.sendMessage(TextUtil.parse("<red>Player not found</red>"));
+            ctx.player.sendSystemMessage(TextUtil.parse("<red>Player not found</red>"));
         }
         return true;
     }

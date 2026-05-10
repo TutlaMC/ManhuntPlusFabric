@@ -2,8 +2,10 @@ package net.tutla.manhuntPlus.util;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
+import java.util.List;
 import java.util.UUID;
 
 public class ServerUtil {
@@ -27,5 +29,9 @@ public class ServerUtil {
 
     public static void broadcastMessage(String message){
         server.getPlayerList().broadcastSystemMessage(TextUtil.parse(message), false);
+    }
+
+    public static List<ServerPlayer> getOnlinePlayers(){
+        return server.getPlayerList().getPlayers();
     }
 }

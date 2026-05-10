@@ -137,7 +137,7 @@
 [00:37:55] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.recipe.ingredient.CustomIngredientSync for mod fabric-recipe-api-v1 (key main)
 [00:37:55] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.recipe.sync.RecipeSyncImpl for mod fabric-recipe-api-v1 (key main)
 [00:37:55] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.tutla.manhuntPlus.client.ManhuntplusDataGenerator for mod manhuntplus (key fabric-datagen)
-[00:37:55] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.tutla.manhuntPlus.Manhuntplus for mod manhuntplus (key main)
+[00:37:55] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.tutla.manhuntPlus.ManhuntPlus for mod manhuntplus (key main)
 [00:37:55] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.gametest.FabricGameTestModInitializer for mod fabric-gametest-api-v1 (key main)
 [00:37:55] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.tag.TagInit for mod fabric-tag-api-v1 (key main)
 [00:37:55] [main/DEBUG] (FabricLoader/Entrypoint) Registering new-style initializer net.fabricmc.fabric.impl.dimension.DimensionModificationImpl for mod fabric-dimensions-v1 (key main)

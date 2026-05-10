@@ -1,12 +1,15 @@
 package net.tutla.manhuntPlus.twist;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.tutla.manhuntPlus.lootpool.LootPool;
 import net.tutla.manhuntPlus.lootpool.LootPoolLevelling;
 import net.tutla.manhuntPlus.lootpool.LootPoolManager;
 import net.tutla.manhuntPlus.manhunt.ManhuntContext;
-import org.bukkit.Material;
-import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 import java.util.UUID;
@@ -22,8 +25,8 @@ public class Twist {
     public boolean defaultTwist = false;
 
     public TwistTrigger trigger = TwistTrigger.NONE;
-    public Material triggerBlock;
-    public EntityType triggerEntity;
+    public Block triggerBlock;
+    public EntityType<?> triggerEntity;
 
     public TwistAction responseAction;
     public TwistActionResponseTo responseTo;
@@ -60,9 +63,9 @@ public class Twist {
     public void lootForPlayer(Player player, int count){
         if (lootpool.equals("default")){
             LootPool pool = LootPoolManager.getDefaultLoot();
-            player.give(pool.getSomeLoot(count));
+            pool.getSomeLoot(count).forEach(player::addItem);
         } else {
-            player.give(lootPoolLevellingForPlayer(player.getUniqueId()).getLoot());
+            player.addItem(lootPoolLevellingForPlayer(player.getUUID()).getLoot());
         }
     }
 
@@ -87,7 +90,7 @@ public class Twist {
         if (ctx.twist.identifier.equals("default")) return;
 
         if (triggerBlock != null && ctx.causingBlock != null){
-            if (ctx.causingBlock.getBlockData().getMaterial() == triggerBlock){
+            if (ctx.causingBlock.defaultBlockState().getBlock() == triggerBlock){
                 ctx.startResponding();
                 doResponse(ctx);
             }

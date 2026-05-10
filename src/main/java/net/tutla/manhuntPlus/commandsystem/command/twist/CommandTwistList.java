@@ -25,7 +25,7 @@ public class CommandTwistList extends TutlaCommand  {
             builder.append(twist.description);
             builder.append("</gray>\n");
         });
-        ctx.player.sendMessage(TextUtil.parse(builder.toString()));
+        ctx.player.sendSystemMessage(TextUtil.parse(builder.toString()));
 
         return true;
     }

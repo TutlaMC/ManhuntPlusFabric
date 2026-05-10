@@ -1,8 +1,9 @@
 package net.tutla.manhuntPlus.twist;
 
-import org.bukkit.block.Block;
-import org.bukkit.entity.Entity;
-import org.bukkit.entity.Player;
+
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Block;
 
 public class TwistContext {
     public Twist twist;

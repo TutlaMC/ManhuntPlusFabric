@@ -2,7 +2,7 @@ package net.tutla.manhuntPlus.manhunt;
 
 import net.tutla.manhuntPlus.twist.Twist;
 import net.tutla.manhuntPlus.twist.TwistRegister;
-import org.bukkit.Bukkit;
+import net.tutla.manhuntPlus.util.ServerUtil;
 
 public class Manhunt {
     private static Boolean started = false;
@@ -41,7 +41,7 @@ public class Manhunt {
             Manhunt.setStatus(true);
             TwistRegister.resetAllTwistLootPools();
             ManhuntTimer.startTimer();
-            Bukkit.broadcastMessage("§aManhunt started!");
+            ServerUtil.broadcastMessage("§aManhunt started!");
             ManhuntContext.getPlayingSpeedrunners().addAll(ManhuntContext.getSpeedrunners());
             return true;
         }
@@ -54,7 +54,7 @@ public class Manhunt {
             ManhuntTimer.stopTimer();
             ManhuntContext.getPlayingSpeedrunners().clear();
             ManhuntCompass.clearAllCompassData();
-            Bukkit.broadcastMessage("§aManhunt stopped!");
+            ServerUtil.broadcastMessage("§aManhunt stopped!");
             return true;
         }
         return false;

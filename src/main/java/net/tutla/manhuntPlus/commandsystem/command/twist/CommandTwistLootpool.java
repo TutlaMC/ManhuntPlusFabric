@@ -27,14 +27,14 @@ public class CommandTwistLootpool extends TutlaCommand  {
                 if (LootPoolManager.getAllNames().contains(ctx.args[2])){
                     TwistRegister.getTwist(ctx.args[1]).setLootpool(ctx.args[2]);
                 } else {
-                    ctx.player.sendMessage(TextUtil.parse("<red>Trigger doesn't exist!"));
+                    ctx.player.sendSystemMessage(TextUtil.parse("<red>Trigger doesn't exist!"));
                     return false;
                 }
             } else {
-                ctx.player.sendMessage(TextUtil.parse("<red>Twist doesn't exist!"));
+                ctx.player.sendSystemMessage(TextUtil.parse("<red>Twist doesn't exist!"));
                 return false;
             }
-            ctx.player.sendMessage(TextUtil.parse("<green>Twist:</green> Twist updated!"));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>Twist:</green> Twist updated!"));
             return true;
         }
         return false;

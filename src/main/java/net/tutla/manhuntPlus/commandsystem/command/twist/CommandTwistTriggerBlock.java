@@ -6,7 +6,6 @@ import net.tutla.manhuntPlus.commandsystem.CommandTabAutoComplete;
 import net.tutla.manhuntPlus.commandsystem.TutlaCommand;
 import net.tutla.manhuntPlus.twist.TwistRegister;
 import net.tutla.manhuntPlus.util.TextUtil;
-import org.bukkit.Material;
 
 import java.util.List;
 
@@ -27,14 +26,14 @@ public class CommandTwistTriggerBlock extends TutlaCommand  {
                 try {
                     TwistRegister.getTwist(ctx.args[1]).triggerBlock = Material.valueOf(ctx.args[2].toUpperCase());
                 } catch (IllegalArgumentException e) {
-                    ctx.player.sendMessage(TextUtil.parse("<red>Block doesn't exist!"));
+                    ctx.player.sendSystemMessage(TextUtil.parse("<red>Block doesn't exist!"));
                     return false;
                 }
             } else {
-                ctx.player.sendMessage(TextUtil.parse("<red>Twist doesn't exist!"));
+                ctx.player.sendSystemMessage(TextUtil.parse("<red>Twist doesn't exist!"));
                 return false;
             }
-            ctx.player.sendMessage(TextUtil.parse("<green>Twist:</green> Twist updated!"));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>Twist:</green> Twist updated!"));
             return true;
         }
         return false;

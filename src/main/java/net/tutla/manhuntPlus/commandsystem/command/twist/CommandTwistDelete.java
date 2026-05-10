@@ -23,10 +23,10 @@ public class CommandTwistDelete extends TutlaCommand  {
             if (TwistRegister.twistExists(ctx.args[1])){
                 TwistRegister.unregister(ctx.args[1]);
             } else {
-                ctx.player.sendMessage(TextUtil.parse("<red>Twist doesn't exist!"));
+                ctx.player.sendSystemMessage(TextUtil.parse("<red>Twist doesn't exist!"));
                 return false;
             }
-            ctx.player.sendMessage(TextUtil.parse("<green>Twist:</green> Twist removed!"));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>Twist:</green> Twist removed!"));
             return true;
         }
         return false;

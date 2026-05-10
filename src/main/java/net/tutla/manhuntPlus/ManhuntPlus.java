@@ -4,7 +4,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.tutla.manhuntPlus.util.ServerUtil;
 
-public class Manhuntplus implements ModInitializer {
+public class ManhuntPlus implements ModInitializer {
 
     @Override
     public void onInitialize() {

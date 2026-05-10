@@ -21,7 +21,7 @@ public class CommandLootPoolPool extends TutlaCommand {
     public CommandLootPoolPool(){
         super("pool", usage, "Add/remove/list items in a lootpool", CommandSection.LOOTPOOL,
                 new CommandTabAutoComplete("pool", List.of(
-                        new CommandTabAutoComplete("add", List.of(), "<enum>").setEnum(Item.class),
+                        new CommandTabAutoComplete("add", List.of(), "<enum>").setEnum(Items.class),
                         new CommandTabAutoComplete("remove", null, ""), // TODO: add unpool items
                         new CommandTabAutoComplete("list", null, "")
                 ), "<values>")

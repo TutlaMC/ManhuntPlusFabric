@@ -21,8 +21,8 @@ public class CommandTwistCreate extends TutlaCommand  {
         if (ctx.args.length == 2) {
             Twist twist = new Twist(ctx.args[1], ctx.args[1], "You haven't set a description yet! Add one using /twist description <twist> <description>");
             TwistRegister.register(twist);
-            ctx.player.sendMessage(TextUtil.parse("<green>Twist:</green> Twist "+ctx.args[1]+" created"));
-            ctx.player.sendMessage(TextUtil.parse(helpString));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>Twist:</green> Twist "+ctx.args[1]+" created"));
+            ctx.player.sendSystemMessage(TextUtil.parse(helpString));
             return true;
         }
         return false;

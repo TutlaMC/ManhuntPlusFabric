@@ -2,6 +2,7 @@ package net.tutla.manhuntPlus.manhunt;
 
 
 import net.minecraft.world.entity.player.Player;
+import net.tutla.manhuntPlus.util.ServerUtil;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -26,7 +27,7 @@ public class ManhuntContext {
         List<Player> e = new ArrayList<>();
 
         for (UUID p : players){
-            e.add(Bukkit.getPlayer(p));
+            e.add(ServerUtil.getPlayer(p));
         }
 
         return e;

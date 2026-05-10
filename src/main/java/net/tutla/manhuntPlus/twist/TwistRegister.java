@@ -1,11 +1,11 @@
 package net.tutla.manhuntPlus.twist;
 
+import net.minecraft.world.entity.player.Player;
 import net.tutla.manhuntPlus.manhunt.ManhuntContext;
 import net.tutla.manhuntPlus.twist.def.DefaultTwist;
 import net.tutla.manhuntPlus.twist.def.MilkHunter;
 import net.tutla.manhuntPlus.twist.def.PigOpLoot;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
+import net.tutla.manhuntPlus.util.ServerUtil;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -26,7 +26,7 @@ public class TwistRegister{
             if (ctx.target == null){ // pick random
                 Random random = new Random();
                 UUID targ = ManhuntContext.getHunters().get(random.nextInt(ManhuntContext.getHunters().size()));
-                target = Bukkit.getPlayer(targ);
+                target = ServerUtil.getPlayer(targ);
             } else {
                 target = ctx.target;
             }
