@@ -20,8 +20,8 @@ public class CommandLootPoolCreate extends TutlaCommand  {
         // TODO: show steps/help
         if (ctx.args.length == 2) {
             LootPoolManager.setUninitialisedLootPool(new UninitalisedLootPool(ctx.args[1]));
-            ctx.player.sendMessage(TextUtil.parse("<green>LootPool:</green> Started creating lootpool "+ctx.args[1]));
-            ctx.player.sendMessage(TextUtil.parse(helpString));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>LootPool:</green> Started creating lootpool "+ctx.args[1]));
+            ctx.player.sendSystemMessage(TextUtil.parse(helpString));
             return true;
         }
         return false;

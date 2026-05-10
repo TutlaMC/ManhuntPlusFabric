@@ -1,7 +1,7 @@
 package net.tutla.manhuntPlus.manhunt;
 
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
+
+import net.minecraft.world.entity.player.Player;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -33,33 +33,33 @@ public class ManhuntContext {
     }
     public static void addSpeedrunner(Player player){
         if (!isSpeedrunner(player)){
-            speedrunners.add(player.getUniqueId());
+            speedrunners.add(player.getUUID());
         }
     }
     public static void removeSpeedrunner(Player player){
         if (isSpeedrunner(player)){
-            speedrunners.remove(player.getUniqueId());
+            speedrunners.remove(player.getUUID());
         }
     }
     public static boolean isSpeedrunner(Player player){
-        return speedrunners.contains(player.getUniqueId());
+        return speedrunners.contains(player.getUUID());
     }
 
     public static void removeHunter(Player player){
-        hunters.remove(player.getUniqueId());
+        hunters.remove(player.getUUID());
     }
     public static void addHunter(Player player){
-        if (!hunters.contains((player.getUniqueId()))){
-            hunters.add(player.getUniqueId());
+        if (!hunters.contains((player.getUUID()))){
+            hunters.add(player.getUUID());
         }
     }
     public static boolean isHunter(Player player){
-        return hunters.contains(player.getUniqueId());
+        return hunters.contains(player.getUUID());
     }
 
     public static void removePlayingSpeedrunner(Player player){
-        if (playingSpeedrunners.contains((player.getUniqueId()))){
-            playingSpeedrunners.remove(player.getUniqueId());
+        if (playingSpeedrunners.contains((player.getUUID()))){
+            playingSpeedrunners.remove(player.getUUID());
         }
     }
     public List<Player> getOpponents(Player player) {

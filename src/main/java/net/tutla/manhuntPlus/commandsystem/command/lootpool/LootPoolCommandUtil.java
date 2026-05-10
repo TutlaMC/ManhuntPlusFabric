@@ -7,7 +7,7 @@ import net.tutla.manhuntPlus.util.TextUtil;
 public class LootPoolCommandUtil {
     public static boolean existsUninitialised(CommandContext ctx){
         if (LootPoolManager.getUninitialisedLootPool() == null){
-            ctx.player.sendMessage(TextUtil.parse("<red>You are not creating a lootpool, use /lootpool to get started"));
+            ctx.player.sendSystemMessage(TextUtil.parse("<red>You are not creating a lootpool, use /lootpool to get started"));
             return true;
         }
         return false;
@@ -17,7 +17,7 @@ public class LootPoolCommandUtil {
         if (existsUninitialised(ctx)) return true;
         System.out.println(LootPoolManager.getUninitialisedLootPool().getUninitialisedTier());
         if (LootPoolManager.getUninitialisedLootPool().getUninitialisedTier() == null){
-            ctx.player.sendMessage(TextUtil.parse("<red>You are not creating a tier, use /lootpool tier create to get started"));
+            ctx.player.sendSystemMessage(TextUtil.parse("<red>You are not creating a tier, use /lootpool tier create to get started"));
             return true;
         }
         return false;

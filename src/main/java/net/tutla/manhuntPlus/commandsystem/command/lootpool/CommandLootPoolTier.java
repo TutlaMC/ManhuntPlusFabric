@@ -34,16 +34,16 @@ public class CommandLootPoolTier extends TutlaCommand  {
             switch (sub){
                 case "create" -> {
                     if (LootPoolManager.getUninitialisedLootPool().getUninitialisedTier() != null){
-                        ctx.player.sendMessage(TextUtil.parse("<red>You are already creating a tier!"));
+                        ctx.player.sendSystemMessage(TextUtil.parse("<red>You are already creating a tier!"));
                         return true;
                     }
                     LootPoolManager.getUninitialisedLootPool().setUninitalisedTier(new UninitalisedTier(ctx.args[2])); // TODO: Complete tier
-                    ctx.player.sendMessage(TextUtil.parse("<green>Created tier!"));
+                    ctx.player.sendSystemMessage(TextUtil.parse("<green>Created tier!"));
                     return true;
                 }
                 case "cancel" -> {
                     LootPoolManager.getUninitialisedLootPool().setUninitalisedTier(null);
-                    ctx.player.sendMessage(TextUtil.parse("<green>Cancelled!"));
+                    ctx.player.sendSystemMessage(TextUtil.parse("<green>Cancelled!"));
                     return true;
                 }
                 case "complete" -> {
@@ -51,19 +51,19 @@ public class CommandLootPoolTier extends TutlaCommand  {
                     UninitalisedTier tier = LootPoolManager.getUninitialisedLootPool().getUninitialisedTier();
                     LootPoolManager.getUninitialisedLootPool().getTierBuilder().addTier(tier.id,tier.getLootpool());
                     LootPoolManager.getUninitialisedLootPool().setUninitalisedTier(null);
-                    ctx.player.sendMessage(TextUtil.parse("<green>Completed making tier!"));
+                    ctx.player.sendSystemMessage(TextUtil.parse("<green>Completed making tier!"));
                     return true;
                 }
                 case "remove" -> {
                     if (ctx.args.length == 3) {
                         if (LootPoolManager.getUninitialisedLootPool().getAllTierNames().contains(ctx.args[2])){
                             LootPoolManager.getUninitialisedLootPool().removeTierByName(ctx.args[2]);
-                            ctx.player.sendMessage(TextUtil.parse("<green>Tier "+ctx.args[2]+" removed"));
+                            ctx.player.sendSystemMessage(TextUtil.parse("<green>Tier "+ctx.args[2]+" removed"));
                         } else {
-                            ctx.player.sendMessage(TextUtil.parse("<red>Tier "+ctx.args[2]+" doesn't exist!"));
+                            ctx.player.sendSystemMessage(TextUtil.parse("<red>Tier "+ctx.args[2]+" doesn't exist!"));
                         }
                     } else {
-                        ctx.player.sendMessage("<red>Invalid Usage, correct: /lootpool tier remove <name>");
+                        ctx.player.sendSystemMessage("<red>Invalid Usage, correct: /lootpool tier remove <name>");
                     }
                     return true;
                 }
@@ -78,7 +78,7 @@ public class CommandLootPoolTier extends TutlaCommand  {
                         builder.append("<reset>");
                         builder.append("\n");
                     }));
-                    ctx.player.sendMessage(TextUtil.parse(builder.toString()));
+                    ctx.player.sendSystemMessage(TextUtil.parse(builder.toString()));
                     return true;
                 }
             }

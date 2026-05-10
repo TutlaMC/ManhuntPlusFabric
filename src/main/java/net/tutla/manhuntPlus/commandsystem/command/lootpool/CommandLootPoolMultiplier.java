@@ -15,17 +15,17 @@ public class CommandLootPoolMultiplier extends TutlaCommand  {
     @Override
     public boolean run(CommandContext ctx){
         if (ctx.args.length != 2){
-            ctx.player.sendMessage(TextUtil.parse("<green>Your current difficulty multiplier is </reset><bold><gray>"+LootPoolManager.getUninitialisedLootPool().getDifficultyMultiplier()));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>Your current difficulty multiplier is </reset><bold><gray>"+LootPoolManager.getUninitialisedLootPool().getDifficultyMultiplier()));
         } else {
             double num;
             try {
                 num = Double.parseDouble(ctx.args[1]);
             } catch (NumberFormatException e) {
-                ctx.player.sendMessage("<red>Invalid Number!");
+                ctx.player.sendSystemMessage(TextUtil.parse("<red>Invalid Number!"));
                 return true;
             }
             LootPoolManager.getUninitialisedLootPool().setDifficultyMultiplier(num);
-            ctx.player.sendMessage(TextUtil.parse("<green>LootPool:</green> Set difficulty multiplier!" + ctx.args[1]));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>LootPool:</green> Set difficulty multiplier!" + ctx.args[1]));
         }
         return true;
     }

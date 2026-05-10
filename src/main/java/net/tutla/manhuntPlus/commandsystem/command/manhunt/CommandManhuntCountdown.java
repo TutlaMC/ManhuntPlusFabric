@@ -5,6 +5,7 @@ import net.tutla.manhuntPlus.commandsystem.CommandSection;
 import net.tutla.manhuntPlus.commandsystem.CommandTabAutoComplete;
 import net.tutla.manhuntPlus.commandsystem.TutlaCommand;
 import net.tutla.manhuntPlus.manhunt.ManhuntTimer;
+import net.tutla.manhuntPlus.util.TextUtil;
 
 import java.util.List;
 
@@ -24,20 +25,20 @@ public class CommandManhuntCountdown extends TutlaCommand  {
                 int mins = Integer.parseInt(ctx.args[1]);
                 ManhuntTimer.setCountdownLimitMinutes(mins);
                 if (mins > 0) {
-                    ctx.player.sendMessage("§aCountdown set to " + mins + " minute(s).");
+                    ctx.player.sendSystemMessage(TextUtil.parse("§aCountdown set to " + mins + " minute(s)."));
                 } else {
-                    ctx.player.sendMessage("§eCountdown disabled.");
+                    ctx.player.sendSystemMessage(TextUtil.parse("§eCountdown disabled."));
                 }
             } catch (NumberFormatException e) {
-                ctx.player.sendMessage("§cInvalid number.");
+                ctx.player.sendSystemMessage(TextUtil.parse("§cInvalid number."));
             }
         } else {
             if (ManhuntTimer.getCountdownLimitMinutes() > 0)
-                ctx.player.sendMessage("§eCurrent countdown limit: " + ManhuntTimer.getCountdownLimitMinutes() + " minute(s).");
+                ctx.player.sendSystemMessage(TextUtil.parse("§eCurrent countdown limit: " + ManhuntTimer.getCountdownLimitMinutes() + " minute(s)."));
             else {
-                ctx.player.sendMessage("§eCountdown is disabled.");
+                ctx.player.sendSystemMessage(TextUtil.parse("§eCountdown is disabled."));
             }
-            ctx.player.sendMessage("§eUse "+usage+", set minutes to 0 to disable");
+            ctx.player.sendSystemMessage(TextUtil.parse("§eUse "+usage+", set minutes to 0 to disable"));
         }
         return true;
     }

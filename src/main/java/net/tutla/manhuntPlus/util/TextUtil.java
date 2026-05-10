@@ -116,6 +116,13 @@ public class TextUtil {
                 if (colonIdx < 0) yield current;
                 String action = args.substring(0, colonIdx).toLowerCase();
                 String value  = args.substring(colonIdx + 1);
+
+                // Strip surrounding quotes if present: 'value' or "value"
+                if ((value.startsWith("'") && value.endsWith("'")) ||
+                        (value.startsWith("\"") && value.endsWith("\""))) {
+                    value = value.substring(1, value.length() - 1);
+                }
+
                 ClickEvent event = switch (action) {
                     case "open_url"          -> new ClickEvent.OpenUrl(URI.create(value));
                     case "run_command"       -> new ClickEvent.RunCommand(value);

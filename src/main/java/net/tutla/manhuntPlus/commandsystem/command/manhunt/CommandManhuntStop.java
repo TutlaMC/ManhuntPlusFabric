@@ -4,6 +4,7 @@ import net.tutla.manhuntPlus.commandsystem.CommandContext;
 import net.tutla.manhuntPlus.commandsystem.CommandSection;
 import net.tutla.manhuntPlus.commandsystem.TutlaCommand;
 import net.tutla.manhuntPlus.manhunt.Manhunt;
+import net.tutla.manhuntPlus.util.TextUtil;
 
 public class CommandManhuntStop extends TutlaCommand {
     public CommandManhuntStop(){
@@ -13,7 +14,7 @@ public class CommandManhuntStop extends TutlaCommand {
     @Override
     public boolean run(CommandContext ctx){
         if (!Manhunt.stopManhunt()){
-            ctx.player.sendMessage("§cManhunt is not running.");
+            ctx.player.sendSystemMessage(TextUtil.parse("§cManhunt is not running."));
         }
         return true;
     }

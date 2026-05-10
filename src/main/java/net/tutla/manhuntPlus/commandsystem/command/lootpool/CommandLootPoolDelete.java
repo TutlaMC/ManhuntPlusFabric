@@ -23,10 +23,10 @@ public class CommandLootPoolDelete extends TutlaCommand  {
             if (LootPoolManager.getMapping().levellingExists(ctx.args[1])){
                 LootPoolManager.getMapping().removeLevelling(ctx.args[1]);
             } else {
-                ctx.player.sendMessage(TextUtil.parse("<red>Lootpool doesn't exist!"));
+                ctx.player.sendSystemMessage(TextUtil.parse("<red>Lootpool doesn't exist!"));
                 return true;
             }
-            ctx.player.sendMessage(TextUtil.parse("<green>Lootpool:</green> Lootpool removed!"));
+            ctx.player.sendSystemMessage(TextUtil.parse("<green>Lootpool:</green> Lootpool removed!"));
             return true;
         }
         return false;

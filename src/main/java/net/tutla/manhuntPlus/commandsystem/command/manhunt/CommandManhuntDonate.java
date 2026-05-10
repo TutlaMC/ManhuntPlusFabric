@@ -13,7 +13,7 @@ public class CommandManhuntDonate extends TutlaCommand {
 
     @Override
     public boolean run(CommandContext ctx) {
-        ctx.player.sendMessage(TextUtil.parse("<click:open_url:'https://donatr.ee/tutlamc?utm_source=copy&utm_medium=share'><aqua><bold>\uD83D\uDC99 Donate</bold></aqua></click>"));
+        ctx.player.sendSystemMessage(TextUtil.parse("<click:open_url:'https://donatr.ee/tutlamc?utm_source=copy&utm_medium=share'><aqua><bold>\uD83D\uDC99 Donate</bold></aqua></click>"));
         return true;
     }
 }

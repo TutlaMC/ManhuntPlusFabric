@@ -26,12 +26,12 @@ public class CommandManhuntTwist extends TutlaCommand {
         if (TwistRegister.twistExists(ctx.args[1])) {
             Twist selected = TwistRegister.getTwist(ctx.args[1]);
             Manhunt.setTwist(selected);
-            ctx.player.sendMessage(TextUtil.parse(
+            ctx.player.sendSystemMessage(TextUtil.parse(
                     "<green>Twist set to: <bold>" + selected.label + "</bold></green> - " +
                             "<gray>" + selected.description + "</gray>"
             ));
         } else {
-            ctx.player.sendMessage(TextUtil.parse(
+            ctx.player.sendSystemMessage(TextUtil.parse(
                     "<red>Unknown twist: <bold>" + ctx.args[1] + "</bold></red>"
             ));
         }
@@ -41,7 +41,7 @@ public class CommandManhuntTwist extends TutlaCommand {
 
     private void showCurrentTwist(CommandContext ctx) {
         Twist current = Manhunt.getTwist();
-        ctx.player.sendMessage(TextUtil.parse(
+        ctx.player.sendSystemMessage(TextUtil.parse(
                 "<yellow>Current twist: <bold>" + current.label + "</bold></yellow>\n" +
                         "<gray>" + current.description + "</gray>\n" +
                         "<gray>Use <white>/manhunt twist <twist></white> to change it.</gray>"

@@ -27,7 +27,7 @@ public class CommandLootPoolList extends TutlaCommand  {
             builder.append("<reset>\n");
             e++;
         }
-        ctx.player.sendMessage(TextUtil.parse(builder.toString()));
+        ctx.player.sendSystemMessage(TextUtil.parse(builder.toString()));
         return true;
     }
 }

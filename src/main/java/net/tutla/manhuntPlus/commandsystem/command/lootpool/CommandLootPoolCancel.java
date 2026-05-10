@@ -16,7 +16,7 @@ public class CommandLootPoolCancel extends TutlaCommand  {
     public boolean run(CommandContext ctx){
         if(LootPoolCommandUtil.existsUninitialised(ctx)) return true;
         LootPoolManager.cancelUninitalisedLootPool();
-        ctx.player.sendMessage(TextUtil.parse("<green>Cancelled lootpool creation!"));
+        ctx.player.sendSystemMessage(TextUtil.parse("<green>Cancelled lootpool creation!"));
         return false;
     }
 }

@@ -47,21 +47,21 @@ public class CommandLootPoolPool extends TutlaCommand {
                                 stackNumber = Integer.parseInt(ctx.args[3]);
                                 weight = Integer.parseInt(ctx.args[4]);
                                 if (stackNumber < 1){
-                                    ctx.player.sendMessage(TextUtil.parse("<red>Item stack should be more than 0!"));
-                                    return true;
+                                    ctx.player.sendSystemMessage(TextUtil.parse("<red>Item stack should be more than 0!"));
+                                    return;
                                 }
                             } catch (NumberFormatException e) {
-                                ctx.player.sendMessage(TextUtil.parse("<red>Invalid Number!"));
-                                return true;
+                                ctx.player.sendSystemMessage(TextUtil.parse("<red>Invalid Number!"));
+                                return;
                             }
                             LootPoolManager.getUninitialisedLootPool().getUninitialisedTier().getLootpool().addLoot(new ItemStack(material, stackNumber), weight);
-                            ctx.player.sendMessage(TextUtil.parse("<green>Added item stack to lootpool!"));
+                            ctx.player.sendSystemMessage(TextUtil.parse("<green>Added item stack to lootpool!"));
                         });
-                        ctx.player.sendMessage(TextUtil.parse("<red>Invalid item!"));
+                        ctx.player.sendSystemMessage(TextUtil.parse("<red>Invalid item!"));
                         return true;
 
                     } else {
-                        ctx.player.sendMessage(TextUtil.parse("<red>Invalid usage, correct: /lootpool pool add <NAME OF ITEM> <HOW MANY YOU WANT> <THE CHANCE OF GETTING IT, BIGGER = HIGHER CHANCE>"));
+                        ctx.player.sendSystemMessage(TextUtil.parse("<red>Invalid usage, correct: /lootpool pool add <NAME OF ITEM> <HOW MANY YOU WANT> <THE CHANCE OF GETTING IT, BIGGER = HIGHER CHANCE>"));
                     }
                     return true;
                 }
@@ -71,20 +71,20 @@ public class CommandLootPoolPool extends TutlaCommand {
                         try {
                             index = Integer.parseInt(ctx.args[2]);
                         } catch (NumberFormatException e) {
-                            ctx.player.sendMessage(TextUtil.parse("<red>Invalid Number!"));
+                            ctx.player.sendSystemMessage(TextUtil.parse("<red>Invalid Number!"));
                             return true;
                         }
                         List<LootPool.LootEntry> entries = LootPoolManager.getUninitialisedLootPool().getUninitialisedTier().getLootpool().getEntries();
                         if (index > entries.size() - 1 || index < 0){
-                            ctx.player.sendMessage(TextUtil.parse("<red>Invalid index!"));
+                            ctx.player.sendSystemMessage(TextUtil.parse("<red>Invalid index!"));
                             return true;
                         }
                         LootPool.LootEntry removed = entries.remove(index);
-                        ctx.player.sendMessage(TextUtil.parse(
-                                "<green>Removed: <cyan>" + removed.item.getType()
+                        ctx.player.sendSystemMessage(TextUtil.parse(
+                                "<green>Removed: <cyan>" + removed.item.getItemName()
                         ));
                     } else {
-                        ctx.player.sendMessage(TextUtil.parse("<red>Invalid Usage, correct: /lootpool pool remove <NUMBER OF WHICH ONE YOU WANT TO REMOVE, IF YOU DON'T KNOW DO /lootpool pool list>"));
+                        ctx.player.sendSystemMessage(TextUtil.parse("<red>Invalid Usage, correct: /lootpool pool remove <NUMBER OF WHICH ONE YOU WANT TO REMOVE, IF YOU DON'T KNOW DO /lootpool pool list>"));
                     }
                     return true;
                 }
@@ -103,15 +103,15 @@ public class CommandLootPoolPool extends TutlaCommand {
                         builder.append(" <gray>[")
                                 .append(e)
                                 .append("] ")
-                                .append(lootEntry.item.getAmount())
+                                .append(lootEntry.item.getCount())
                                 .append("x </gray><cyan>")
-                                .append(lootEntry.item.getType())
+                                .append(lootEntry.item.getItemName())
                                 .append("<reset> Weight: ")
                                 .append(lootEntry.weight)
                                 .append("\n");
                         e++;
                     }
-                    ctx.player.sendMessage(TextUtil.parse(builder.toString()));
+                    ctx.player.sendSystemMessage(TextUtil.parse(builder.toString()));
                     return true;
                 }
             }

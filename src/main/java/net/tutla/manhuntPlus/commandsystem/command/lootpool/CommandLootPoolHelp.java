@@ -22,7 +22,7 @@ public class CommandLootPoolHelp extends TutlaCommand  {
     @Override
     public boolean run(CommandContext ctx){
 
-        ctx.player.sendMessage(TextUtil.parse(helpString));
+        ctx.player.sendSystemMessage(TextUtil.parse(helpString));
         return true;
     }
 }

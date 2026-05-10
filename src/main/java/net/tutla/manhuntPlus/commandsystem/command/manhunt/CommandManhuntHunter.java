@@ -1,13 +1,14 @@
 package net.tutla.manhuntPlus.commandsystem.command.manhunt;
 
+import net.minecraft.world.entity.player.Player;
 import net.tutla.manhuntPlus.commandsystem.CommandContext;
 import net.tutla.manhuntPlus.commandsystem.CommandSection;
 import net.tutla.manhuntPlus.commandsystem.CommandTabAutoComplete;
 import net.tutla.manhuntPlus.commandsystem.TutlaCommand;
 import net.tutla.manhuntPlus.manhunt.ManhuntContext;
+import net.tutla.manhuntPlus.util.ServerUtil;
+import net.tutla.manhuntPlus.util.TextUtil;
 import net.tutla.manhuntPlus.util.TutlaUtil;
-import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.List;
 
@@ -26,34 +27,34 @@ public class CommandManhuntHunter extends TutlaCommand {
     public boolean run(CommandContext ctx) {
         if (ctx.args.length == 3){
             if (ctx.args[1].equalsIgnoreCase("add")){
-                Player target = Bukkit.getPlayer(ctx.args[2]);
-                if (ManhuntContext.getSpeedrunners().contains(target.getUniqueId())) {
-                    ctx.player.sendMessage("§cPlayer is a speedrunner!");
+                Player target = ServerUtil.getPlayer(ctx.args[2]);
+                if (ManhuntContext.getSpeedrunners().contains(target.getUUID())) {
+                    ctx.player.sendSystemMessage(TextUtil.parse("§cPlayer is a speedrunner!"));
                     return true;
                 }
                 if (TutlaUtil.isTargetValid(target)) {
-                    if (!ManhuntContext.getHunters().contains(target.getUniqueId())){
+                    if (!ManhuntContext.getHunters().contains(target.getUUID())){
                         ManhuntContext.addHunter(target);
-                        Bukkit.broadcastMessage("§a"+target.getName() + " is now a hunter!");
+                        ServerUtil.broadcastMessage("§a"+target.getName() + " is now a hunter!");
                     } else {
-                        ctx.player.sendMessage("§cPlayer is already a hunter!");
+                        ctx.player.sendSystemMessage(TextUtil.parse("§cPlayer is already a hunter!"));
                     }
 
                 } else {
-                    ctx.player.sendMessage("§cPlayer not found or not online.");
+                    ctx.player.sendSystemMessage(TextUtil.parse("§cPlayer not found or not online."));
                 }
                 return true;
             } else if (ctx.args[1].equalsIgnoreCase("remove")){
-                Player target = Bukkit.getPlayer(ctx.args[1]);
+                Player target = ServerUtil.getPlayer(ctx.args[1]);
                 if (TutlaUtil.isTargetValid(target)) {
-                    if (ManhuntContext.getHunters().contains(target.getUniqueId())){
+                    if (ManhuntContext.getHunters().contains(target.getUUID())){
                         ManhuntContext.removeHunter(target);
-                        Bukkit.broadcastMessage("§a"+target.getName() + " is no longer a hunter!");
+                        ServerUtil.broadcastMessage("§a"+target.getName() + " is no longer a hunter!");
                     } else {
-                        ctx.player.sendMessage("§cPlayer is not a hunter!");
+                        ctx.player.sendSystemMessage(TextUtil.parse("§cPlayer is not a hunter!"));
                     }
                 } else {
-                    ctx.player.sendMessage("§cPlayer not found or not online.");
+                    ctx.player.sendSystemMessage(TextUtil.parse("§cPlayer not found or not online."));
                 }
                 return true;
             }

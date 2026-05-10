@@ -4,7 +4,7 @@ import net.tutla.manhuntPlus.commandsystem.CommandContext;
 import net.tutla.manhuntPlus.commandsystem.CommandSection;
 import net.tutla.manhuntPlus.commandsystem.TutlaCommand;
 import net.tutla.manhuntPlus.manhunt.Manhunt;
-import org.bukkit.Bukkit;
+import net.tutla.manhuntPlus.util.ServerUtil;
 
 public class CommandManhuntPrepare extends TutlaCommand {
     public CommandManhuntPrepare(){
@@ -14,7 +14,7 @@ public class CommandManhuntPrepare extends TutlaCommand {
     @Override
     public boolean run(CommandContext ctx){
         Manhunt.setWaitingForStart(true);
-        Bukkit.broadcastMessage("Manhunt will now start when speedrunner hits a hunter!");
+        ServerUtil.broadcastMessage("Manhunt will now start when speedrunner hits a hunter!");
         return true;
     }
 }
